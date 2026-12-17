@@ -1,0 +1,77 @@
+:root {
+    /* Primary colours */
+    --color-background: #faf7ea;
+    --color-surface: #fffdf5;
+    --color-primary: #304dd4;
+    --color-primary-hover: #233db8;
+  
+    /* Accent colours */
+    --color-lime: #d1fc5c;
+    --color-coral: #ff8b6b;
+    --color-lavender: #dfc5fa;
+    --color-yellow: #ffeb75;
+  
+    /* Text colours */
+    --color-text: #102318;
+    --color-text-muted: #43594b;
+    --color-white: #ffffff;
+  
+    /* Typography */
+    --font-heading: 'Bricolage Grotesque Variable', sans-serif;
+    --font-body: 'DM Sans Variable', sans-serif;
+  
+    /* Font sizes */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 2rem;
+  
+    /* Responsive headings */
+    --heading-hero: clamp(3rem, 7vw, 6.5rem);
+    --heading-section: clamp(2.5rem, 5vw, 4.5rem);
+    --heading-card: clamp(1.5rem, 3vw, 2.25rem);
+  
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+    --space-5xl: 8rem;
+  
+    /* Borders */
+    --border-width: 2px;
+    --border-default: 2px solid var(--color-text);
+  
+    /* Border radius */
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+    --radius-xl: 40px;
+    --radius-pill: 999px;
+  
+    /* Neo-brutalist shadows */
+    --shadow-sm: 2px 3px 0 var(--color-text);
+    --shadow-md: 4px 5px 0 var(--color-text);
+    --shadow-lg: 7px 8px 0 var(--color-text);
+  
+    /* Layout */
+    --container-width: 1400px;
+    --page-padding: clamp(1.25rem, 5vw, 5rem);
+    --section-spacing: clamp(4rem, 9vw, 8rem);
+  
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-default: 250ms ease;
+  
+    /* Layer positioning */
+    --z-navbar: 100;
+    --z-overlay: 200;
+    --z-modal: 300;
+  }
