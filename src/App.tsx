@@ -1,18 +1,13 @@
 import Navbar from './components/layout/Navbar/Navbar'
+import Hero from './sections/Hero/Hero'
 
 function App() {
   return (
     <>
       <Navbar />
 
-      <main id="home" className="container section">
-        <h1>
-          Software engineer.
-          <br />
-          <span className="text-primary">
-            Business brain.
-          </span>
-        </h1>
+      <main>
+        <Hero />
       </main>
     </>
   )

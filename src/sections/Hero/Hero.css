@@ -1,0 +1,240 @@
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+
+    padding-block: clamp(5rem, 9vw, 9rem);
+  }
+
+  /* Background glows */
+
+  .hero::before,
+  .hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+
+    width: 550px;
+    height: 550px;
+
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero::before {
+    top: -180px;
+    right: -150px;
+
+    background: radial-gradient(
+      circle,
+      rgb(209 252 92 / 55%) 0%,
+      transparent 70%
+    );
+  }
+
+  .hero::after {
+    bottom: -250px;
+    left: -220px;
+
+    background: radial-gradient(
+      circle,
+      rgb(223 197 250 / 50%) 0%,
+      transparent 70%
+    );
+  }
+
+  /* Main layout */
+
+  .hero-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 5rem;
+  }
+
+  .hero-content {
+    min-width: 0;
+  }
+
+  .hero-badge {
+    margin-bottom: 2rem;
+  }
+
+  /* Heading */
+
+  .hero-heading {
+    font-size: clamp(2.8rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.065em;
+
+    margin-bottom: 2rem;
+  }
+
+  .hero-heading span {
+    display: inline-block;
+  }
+
+  /* Introduction */
+
+  .hero-description {
+    max-width: 660px;
+
+    font-size: clamp(1.125rem, 1.5vw, 1.35rem);
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  /* Call-to-action buttons */
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    margin-top: 2.5rem;
+  }
+
+  .hero-actions .btn svg {
+    transition: transform var(--transition-default);
+  }
+
+  .hero-actions .btn-primary:hover svg {
+    transform: translateY(4px);
+  }
+
+  /* LinkedIn */
+
+  .hero-linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-top: 2rem;
+
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .hero-linkedin span {
+    border-bottom: 2px solid var(--color-primary);
+
+    transition: color var(--transition-fast);
+  }
+
+  .hero-linkedin svg {
+    transition: transform var(--transition-default);
+  }
+
+  .hero-linkedin:hover span {
+    color: var(--color-primary);
+  }
+
+  .hero-linkedin:hover svg {
+    transform: translate(3px, -3px);
+  }
+
+  /* Tablet layout */
+
+  @media (max-width: 1000px) {
+    .hero {
+      padding-block: 5rem;
+    }
+
+    .hero-heading {
+      font-size: clamp(3rem, 8vw, 5rem);
+    }
+  }
+
+  /* Mobile layout */
+
+  @media (max-width: 600px) {
+    .hero {
+      padding-block: 3.5rem;
+    }
+
+    .hero-container {
+      gap: 4rem;
+    }
+
+    .hero-heading {
+      font-size: clamp(2.2rem, 9vw, 3.5rem);
+      letter-spacing: -0.055em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-description {
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .hero-linkedin {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .hero::before,
+    .hero::after {
+      width: 350px;
+      height: 350px;
+    }
+  }
+
+  /* Desktop introduction layout */
+
+@media (min-width: 1101px) {
+    .hero-container {
+      grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, 1fr);
+
+      gap: clamp(3rem, 5vw, 6rem);
+    }
+
+    .hero-heading {
+      font-size: clamp(3.5rem, 5.1vw, 4.75rem);
+    }
+
+    .hero-description {
+      font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: calc(100svh - 100px);
+    }
+  }
+
+  /* Stacked introduction layout */
+
+  @media (max-width: 1100px) {
+    .hero-container {
+      grid-template-columns: 1fr;
+      gap: 6rem;
+    }
+
+    .hero {
+      padding-bottom: 7rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-container {
+      gap: 5rem;
+    }
+
+    .hero {
+      padding-bottom: 5rem;
+    }
+  }
