@@ -6,6 +6,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 
+import IntroCard from '../../components/ui/IntroCard/IntroCard'
 import './Hero.css'
 
 function Hero() {
@@ -20,10 +21,14 @@ function Hero() {
       <div className="container hero-container">
         <motion.div
           className="hero-content"
-          initial={reduceMotion ? false : {
-            opacity: 0,
-            y: 30,
-          }}
+          initial={
+            reduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  y: 30,
+                }
+          }
           animate={{
             opacity: 1,
             y: 0,
@@ -42,16 +47,16 @@ function Hero() {
             Software engineer.
             <br />
             <span className="text-primary">
-              Business brain.
+              Problem solver.
             </span>
           </h1>
 
           <p className="hero-description">
             I'm <strong>Iyioluwa Shofowora</strong>, a
             final-year Software Engineering student at the
-            University of Guelph with experience in enterprise
-            financial systems and a passion for building
-            software that solves real business problems.
+            University of Guelph who enjoys building applications,
+            working with data and understanding how complex
+            systems come together.
           </p>
 
           <div className="hero-actions">
@@ -86,6 +91,8 @@ function Hero() {
             />
           </a>
         </motion.div>
+
+        <IntroCard />
       </div>
     </section>
   )

@@ -1,0 +1,332 @@
+/* Introduction card wrapper */
+
+.intro-card-wrapper {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
+  }
+
+  /* Main blue card */
+
+  .intro-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: var(--border-default);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    transition:
+      transform var(--transition-default),
+      box-shadow var(--transition-default);
+  }
+
+  @media (hover: hover) {
+    .intro-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 9px 12px 0 var(--color-text);
+    }
+  }
+
+  /* Card header */
+
+  .intro-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .intro-card-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgb(255 255 255 / 50%);
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--color-white);
+  }
+
+  .intro-card-initials {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -0.1em;
+    line-height: 1;
+    color: var(--color-white);
+  }
+
+  /* Main content */
+
+  .intro-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .intro-card-heading {
+    max-width: 390px;
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 2.8vw, 2.65rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    color: var(--color-surface);
+  }
+
+  /* Statistics layout */
+
+  .intro-card-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .intro-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 165px;
+    padding: 1.15rem;
+    border-radius: 26px;
+    color: var(--color-text);
+    transition: transform var(--transition-default);
+  }
+
+  .intro-stat-light {
+    background-color: var(--color-background);
+  }
+
+  .intro-stat-lime {
+    background-color: var(--color-lime);
+  }
+
+  .intro-stat strong {
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .intro-stat span {
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .intro-stat .intro-stat-number {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--color-primary);
+  }
+
+  @media (hover: hover) {
+    .intro-stat:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Interactive toggle button */
+
+  .intro-card-toggle {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.5rem;
+    padding-bottom: 0.2rem;
+    color: var(--color-white);
+    border-bottom: 2px solid var(--color-lime);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .intro-card-toggle svg {
+    transition: transform var(--transition-default);
+  }
+
+  .intro-card-toggle:hover svg {
+    transform: translateX(5px);
+  }
+
+  .intro-card-toggle:focus-visible {
+    outline-color: var(--color-lime);
+  }
+
+  /* Decorative stickers */
+
+  .intro-sticker {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-default);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+    pointer-events: none;
+    user-select: none;
+    transition: transform var(--transition-default);
+  }
+
+  /* Coral sticker */
+
+  .sticker-coral {
+    top: -32px;
+    left: -16px;
+    z-index: 2;
+    padding: 0.65rem 1.15rem;
+    background-color: var(--color-coral);
+    transform: rotate(-8deg);
+  }
+
+  /* Yellow sparkle sticker */
+
+  .sticker-yellow {
+    top: -30px;
+    right: -14px;
+    z-index: 2;
+    width: 68px;
+    height: 68px;
+    background-color: var(--color-yellow);
+    transform: rotate(12deg);
+  }
+
+  /* Lime graduation sticker */
+
+  .sticker-lime {
+    bottom: -30px;
+    right: -10px;
+    z-index: 2;
+    padding: 0.65rem 1.15rem;
+    background-color: var(--color-lime);
+    transform: rotate(8deg);
+  }
+
+  /* Sticker hover interactions */
+
+  @media (hover: hover) {
+    .intro-card-wrapper:hover .sticker-coral {
+      transform: rotate(-13deg) translateY(-4px);
+    }
+
+    .intro-card-wrapper:hover .sticker-yellow {
+      transform: rotate(35deg) scale(1.08);
+    }
+
+    .intro-card-wrapper:hover .sticker-lime {
+      transform: rotate(12deg) translateY(4px);
+    }
+  }
+
+  /* Tablet */
+
+  @media (max-width: 1100px) {
+    .intro-card-wrapper {
+      max-width: 520px;
+    }
+
+    .intro-card-heading {
+      font-size: 2.5rem;
+    }
+  }
+
+  /* Mobile */
+
+  @media (max-width: 600px) {
+    .intro-card-wrapper {
+      width: calc(100% - 1rem);
+    }
+
+    .intro-card {
+      gap: 1.5rem;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .intro-card-heading {
+      font-size: 1.9rem;
+    }
+
+    .intro-card-content {
+      gap: 1.5rem;
+    }
+
+    .intro-card-initials {
+      font-size: 2rem;
+    }
+
+    .intro-card-label {
+      font-size: 0.65rem;
+    }
+
+    .intro-stat {
+      min-height: 150px;
+      padding: 0.9rem;
+      border-radius: 20px;
+    }
+
+    .intro-stat strong {
+      font-size: 0.85rem;
+    }
+
+    .intro-stat span {
+      font-size: 0.78rem;
+    }
+
+    .intro-stat .intro-stat-number {
+      font-size: 2.25rem;
+    }
+
+    .intro-sticker {
+      font-size: 0.7rem;
+    }
+
+    .sticker-coral {
+      left: -8px;
+      top: -28px;
+    }
+
+    .sticker-yellow {
+      width: 52px;
+      height: 52px;
+      right: -8px;
+      top: -25px;
+    }
+
+    .sticker-lime {
+      right: 0;
+      bottom: -25px;
+    }
+  }
+
+  /* Small mobile devices */
+
+  @media (max-width: 380px) {
+    .intro-card-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .intro-stat {
+      min-height: 120px;
+    }
+  }

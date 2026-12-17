@@ -189,3 +189,52 @@
       height: 350px;
     }
   }
+
+  /* Desktop introduction layout */
+
+@media (min-width: 1101px) {
+    .hero-container {
+      grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, 1fr);
+
+      gap: clamp(3rem, 5vw, 6rem);
+    }
+
+    .hero-heading {
+      font-size: clamp(3.5rem, 5.1vw, 4.75rem);
+    }
+
+    .hero-description {
+      font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: calc(100svh - 100px);
+    }
+  }
+
+  /* Stacked introduction layout */
+
+  @media (max-width: 1100px) {
+    .hero-container {
+      grid-template-columns: 1fr;
+      gap: 6rem;
+    }
+
+    .hero {
+      padding-bottom: 7rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-container {
+      gap: 5rem;
+    }
+
+    .hero {
+      padding-bottom: 5rem;
+    }
+  }
