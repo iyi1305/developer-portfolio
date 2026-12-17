@@ -1,9 +1,20 @@
+import Navbar from './components/layout/Navbar/Navbar'
+
 function App() {
   return (
-    <main>
-      <h1>Iyioluwa Shofowora</h1>
-      <p>Software Engineering | Data | Business Systems</p>
-    </main>
+    <>
+      <Navbar />
+
+      <main id="home" className="container section">
+        <h1>
+          Software engineer.
+          <br />
+          <span className="text-primary">
+            Business brain.
+          </span>
+        </h1>
+      </main>
+    </>
   )
 }
 
