@@ -1,0 +1,240 @@
+/* GitHub section */
+
+.github-section {
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  /* Main banner */
+
+  .github-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.75rem;
+
+    padding: clamp(2rem, 4vw, 3.5rem);
+
+    background-color: var(--color-lime);
+
+    border: var(--border-default);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Dotted background */
+
+  .github-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: radial-gradient(
+      var(--color-text) 1px,
+      transparent 1px
+    );
+
+    background-size: 24px 24px;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  /* GitHub logo */
+
+  .github-icon {
+    display: grid;
+    place-items: center;
+    align-self: start;
+
+    width: 70px;
+    height: 70px;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border: var(--border-default);
+    border-radius: 50%;
+
+    transition: transform var(--transition-default);
+  }
+
+  /* Text content */
+
+  .github-content {
+    min-width: 0;
+  }
+
+  .github-heading {
+    margin-bottom: 0.8rem;
+
+    font-size: clamp(1.75rem, 2.5vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+
+    color: var(--color-text);
+  }
+
+  .github-description {
+    max-width: 660px;
+
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.65;
+
+    color: rgb(16 35 24 / 85%);
+  }
+
+  /* Live GitHub statistics */
+
+  .github-stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .github-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    padding: 0.5rem 0.9rem;
+
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-text);
+    border-radius: var(--radius-pill);
+
+    color: var(--color-text);
+
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  /* Loading placeholders */
+
+  .github-loading {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .github-loading span {
+    display: block;
+    width: 130px;
+    height: 38px;
+    border-radius: var(--radius-pill);
+    background-color: rgb(255 255 255 / 55%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .github-loading span {
+      animation: github-pulse 1.2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes github-pulse {
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* Fallback profile link */
+
+  .github-profile-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 800;
+    border-bottom: 2px solid var(--color-text);
+  }
+
+  /* Repository button */
+
+  .github-button {
+    white-space: nowrap;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .github-button svg {
+    transition: transform var(--transition-default);
+  }
+
+  .github-button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .github-button:hover svg {
+    transform: translate(3px, -3px);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .github-banner:hover .github-icon {
+      transform: rotate(-10deg) scale(1.05);
+    }
+  }
+
+  /* Tablet */
+
+  @media (max-width: 1000px) {
+    .github-banner {
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+    }
+
+    .github-button {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+
+  /* Mobile */
+
+  @media (max-width: 650px) {
+    .github-banner {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 1.75rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .github-icon {
+      width: 58px;
+      height: 58px;
+    }
+
+    .github-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .github-heading {
+      font-size: 1.9rem;
+    }
+
+    .github-description {
+      font-size: 1rem;
+    }
+
+    .github-button {
+      grid-column: 1;
+      justify-self: start;
+      white-space: normal;
+    }
+
+    .github-stat {
+      font-size: 0.8rem;
+    }
+  }
