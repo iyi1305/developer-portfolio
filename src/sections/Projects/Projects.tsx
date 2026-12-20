@@ -1,12 +1,20 @@
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 
 import ProjectCard from '../../components/ui/ProjectCard/ProjectCard'
+import ProjectModal from '../../components/ui/ProjectModal/ProjectModal'
+
 import { projects } from '../../data/projects'
+
+import type { Project } from '../../types/project'
 
 import './Projects.css'
 
 function Projects() {
   const reduceMotion = useReducedMotion()
+
+  const [selectedProject, setSelectedProject] =
+    useState<Project | null>(null)
 
   return (
     <section
@@ -62,10 +70,18 @@ function Projects() {
               key={project.id}
               project={project}
               index={index}
+              onSelect={setSelectedProject}
             />
           ))}
         </div>
       </div>
+
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   )
 }
