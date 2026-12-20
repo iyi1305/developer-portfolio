@@ -1,0 +1,508 @@
+/* Main project card */
+
+.project-card {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    min-height: 410px;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: var(--border-default);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    transition:
+      box-shadow var(--transition-default),
+      translate var(--transition-default);
+  }
+
+  /* Visual panel */
+
+  .project-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-right: var(--border-default);
+    overflow: hidden;
+  }
+
+  .project-visual-lime {
+    background-color: var(--color-lime);
+  }
+
+  .project-visual-blue {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .project-visual-coral {
+    background-color: var(--color-coral);
+  }
+
+  .project-visual-lavender {
+    background-color: var(--color-lavender);
+  }
+
+  .project-visual-yellow {
+    background-color: var(--color-yellow);
+  }
+
+  /* Visual header */
+
+  .project-visual-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .project-number {
+    font-size: 0.9rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+
+  /* Layered illustration */
+
+  .project-illustration {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 240px;
+    margin-block: auto;
+  }
+
+  .project-layer {
+    position: absolute;
+    width: 62%;
+    max-width: 220px;
+    aspect-ratio: 1.35;
+    border: var(--border-default);
+    border-radius: var(--radius-lg);
+    transition: transform 350ms ease;
+  }
+
+  .project-layer-left {
+    background-color: var(--color-background);
+    transform: translate(-22%, 5%) rotate(-7deg);
+  }
+
+  .project-layer-right {
+    background-color: var(--color-lime);
+    transform: translate(23%, 24%) rotate(7deg);
+  }
+
+  .project-layer-main {
+    display: grid;
+    place-items: center;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-md);
+  }
+
+  .project-layer-main svg {
+    width: clamp(55px, 6vw, 85px);
+    height: auto;
+  }
+
+  /* Project information */
+
+  .project-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    min-width: 0;
+    padding: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .project-category {
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 3.3vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.055em;
+  }
+
+  .project-description {
+    max-width: 590px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  /* Technology badges */
+
+  .project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    list-style: none;
+  }
+
+  .project-tech-badge {
+    padding: 0.4rem 0.9rem;
+    background-color: var(--color-lavender);
+    color: var(--color-text);
+    border: 1px solid rgb(16 35 24 / 20%);
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  /* Case study button */
+
+  .project-case-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-align: left;
+  }
+
+  .project-arrow {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border: var(--border-default);
+    border-radius: 50%;
+    background-color: var(--color-lime);
+    transition:
+      transform var(--transition-default),
+      background-color var(--transition-default),
+      color var(--transition-default);
+  }
+
+  /* Hover animations */
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card:hover {
+      translate: -3px -4px;
+      box-shadow: 10px 12px 0 var(--color-text);
+    }
+
+    .project-card:hover .project-layer-left {
+      transform: translate(-28%, 7%) rotate(-12deg);
+    }
+
+    .project-card:hover .project-layer-right {
+      transform: translate(28%, 28%) rotate(12deg);
+    }
+
+    .project-card:hover .project-layer-main {
+      transform: translateY(-6px);
+    }
+
+    .project-case-button:hover .project-arrow {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      transform: rotate(8deg);
+    }
+  }
+
+  /* Tablet */
+
+  @media (max-width: 1000px) {
+    .project-card {
+      grid-template-columns: 38% 62%;
+    }
+
+    .project-content {
+      padding: 2rem;
+    }
+
+    .project-visual {
+      padding: 1.5rem;
+    }
+
+    .project-number {
+      font-size: 0.75rem;
+    }
+
+    .project-description {
+      font-size: 1rem;
+    }
+
+    .project-layer {
+      width: 68%;
+      border-radius: var(--radius-md);
+    }
+  }
+
+  /* Mobile */
+
+  @media (max-width: 760px) {
+    .project-card {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-visual {
+      min-height: 280px;
+      border-right: none;
+      border-bottom: var(--border-default);
+    }
+
+    .project-illustration {
+      min-height: 210px;
+    }
+
+    .project-layer {
+      width: 55%;
+      max-width: 180px;
+    }
+
+    .project-content {
+      padding: 1.75rem;
+      gap: 2rem;
+    }
+
+    .project-title {
+      font-size: 2rem;
+    }
+
+    .project-category {
+      font-size: 0.75rem;
+    }
+
+    .project-description {
+      font-size: 1rem;
+    }
+
+    .project-tech-badge {
+      font-size: 0.75rem;
+      padding: 0.4rem 0.75rem;
+    }
+
+    .project-case-button {
+      font-size: 1.1rem;
+    }
+
+    .project-arrow {
+      width: 44px;
+      height: 44px;
+    }
+  }
+/* Project metadata */
+
+.project-card .project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-card .project-category {
+    margin: 0;
+  }
+
+  /* Project status */
+
+  .project-card .project-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border: 1.5px solid var(--color-text);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--color-text);
+  }
+
+  .project-card .status-planned {
+    background-color: var(--color-lavender);
+  }
+
+  .project-card .status-development {
+    background-color: var(--color-yellow);
+  }
+
+  .project-card .status-completed {
+    background-color: var(--color-lime);
+  }
+
+  /* Animated development indicator */
+
+  @keyframes status-spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card .status-development svg {
+      animation: status-spin 5s linear infinite;
+    }
+  }
+
+  /* Bottom of coloured illustration panel */
+
+  .project-card .project-visual-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+
+  .project-card .project-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .project-card .project-year {
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  /* Technology stack */
+
+  .project-card .project-stack {
+    margin-top: 1.75rem;
+  }
+
+  .project-card .project-stack-label {
+    display: block;
+    margin-bottom: 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .project-card .project-technologies {
+    margin-top: 0;
+  }
+
+  /* Project actions */
+
+  .project-card .project-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .project-card .project-actions:empty {
+    display: none;
+  }
+
+  /* Repository link */
+
+  .project-card .project-github-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+
+    padding: 0.75rem 1.25rem;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border: var(--border-default);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+
+    font-size: 0.95rem;
+    font-weight: 800;
+
+    transition:
+      background-color var(--transition-default),
+      transform var(--transition-default),
+      box-shadow var(--transition-default);
+  }
+
+  .project-card .project-github-link svg {
+    transition: transform var(--transition-default);
+  }
+
+  .project-card .project-github-link:hover {
+    background-color: var(--color-lime);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .project-card .project-github-link:hover svg {
+    transform: translate(3px, -3px);
+  }
+
+  /* Responsive layout */
+
+  @media (max-width: 1000px) {
+    .project-card .project-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .project-card .project-visual-footer {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .project-card .project-meta {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .project-card .project-status {
+      font-size: 0.7rem;
+    }
+
+    .project-card .project-visual-footer {
+      font-size: 0.8rem;
+    }
+
+    .project-card .project-stack-label {
+      font-size: 0.7rem;
+    }
+
+    .project-card .project-github-link {
+      font-size: 0.85rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .project-card .project-meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
