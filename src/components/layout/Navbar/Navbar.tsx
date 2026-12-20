@@ -7,6 +7,7 @@ const navigationLinks = [
     { label: 'About', href: '#about' },
     { label: 'Projects', href: '#projects' },
     { label: 'Experience', href: '#experience' },
+    { label: 'Education', href: '#education' },
     { label: 'Skills', href: '#skills' },
     { label: 'Contact', href: '#contact' },
   ]
@@ -93,7 +94,7 @@ function Navbar() {
 
         <div className="navbar-actions">
           <a
-            href="mailto:ishofowo@uoguelph.ca"
+            href="mailto:iyioluwashofowora@gmail.com"
             className="navbar-contact"
           >
             <Mail size={18} aria-hidden="true" />
