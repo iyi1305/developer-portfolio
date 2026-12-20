@@ -1,0 +1,46 @@
+.projects {
+    background-color: #f3efdf;
+  }
+
+  .projects-header {
+    margin-bottom: 4rem;
+  }
+
+  .projects-heading {
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: var(--heading-section);
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+
+  .projects-description {
+    max-width: 720px;
+    font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  @media (max-width: 760px) {
+    .projects-header {
+      margin-bottom: 3rem;
+    }
+
+    .projects-heading {
+      font-size: clamp(2.5rem, 8vw, 3.5rem);
+    }
+
+    .projects-description {
+      font-size: 1.05rem;
+    }
+
+    .projects-list {
+      gap: 2rem;
+    }
+  }
