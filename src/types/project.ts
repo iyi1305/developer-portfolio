@@ -26,3 +26,11 @@ export interface Project {
   githubUrl?: string
   liveUrl?: string
 }
+
+export interface ProjectDetails {
+    problem: string
+    approach: string
+    architecture: string[]
+    contributions: string[]
+    roadmap: string[]
+  }
