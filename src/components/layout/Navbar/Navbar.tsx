@@ -4,11 +4,12 @@ import { Menu, X, Mail } from 'lucide-react'
 import './Navbar.css'
 
 const navigationLinks = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
-]
+    { label: 'About', href: '#about' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Contact', href: '#contact' },
+  ]
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
