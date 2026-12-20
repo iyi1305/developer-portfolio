@@ -5,86 +5,91 @@ const experiences = [
     {
       id: 'linamar',
       role: 'Business Systems Analyst Co-op',
-      officialTitle: 'Official title: Business Analyst Co-op',
       company: 'Linamar · Corporate Finance Systems',
       dates: 'Sep–Dec 2024 · Jan–Aug 2026',
       summary:
-        'Worked at the intersection of finance, data and enterprise technology, supporting the systems and information used in corporate financial reporting.',
-      details: [
-        'Worked with OneStream XF and BPCDW to understand financial information, reporting workflows and connections between enterprise systems.',
-        'Used SQL Server and Power BI to investigate financial data and support reporting needs.',
-        'Examined data inconsistencies in the context of business processes, connecting technical findings with their reporting implications.',
-        'Developed knowledge of how financial information moves between systems and how data quality affects downstream reporting.',
-      ],
-      tags: [
-        'SQL Server',
-        'Power BI',
-        'OneStream XF',
-        'BPCDW',
-        'Data analysis',
-        'Business systems',
-      ],
+      'Supported corporate finance systems through financial data analysis, reporting and investigation of inconsistencies across enterprise workflows.',
+    details: [
+      'Used SQL Server to investigate financial data inconsistencies and examine their implications for reporting.',
+      'Worked with Power BI to support financial reporting and communicate information in a business context.',
+      'Worked across OneStream XF and BPCDW within Corporate Finance Systems, connecting financial information with reporting processes.',
+      'Analyzed how data quality and system workflows affect the consistency and usefulness of financial information.',
+    ],
+    tags: [
+      'SQL Server',
+      'Power BI',
+      'OneStream XF',
+      'BPCDW',
+      'Financial data analysis',
+      'Business systems',
+    ],
     },
     {
-      id: 'sunlink',
-      role: 'IT Intern',
-      company: 'Sunlink Energies',
-      dates: 'May–Aug 2025',
-      summary:
-        'Applied a software engineering foundation in a professional IT environment, building practical experience with technical problem-solving and business technology.',
-      details: [
-        'Applied structured problem-solving to technical tasks, breaking issues into smaller steps and checking potential solutions.',
-        'Connected technical concepts from software engineering studies with the practical needs of a business environment.',
-        'Strengthened the ability to learn unfamiliar tools, ask focused questions and communicate technical information clearly.',
-      ],
-      tags: [
-        'Information technology',
-        'Technical problem-solving',
-        'Analytical thinking',
-        'Communication',
-      ],
-    },
-    {
-      id: 'housing',
-      role: 'Residential Life Staff',
-      company: 'University of Guelph · Student Housing Services',
-      dates: 'Oct 2024–Mar 2025',
-      summary:
-        'Worked in a student-facing residence environment requiring clear communication, sound judgment and collaboration.',
-      details: [
-        'Communicated with students to understand concerns and respond clearly to different needs and situations.',
-        'Applied situational judgment to competing priorities in a shared residential environment.',
-        'Worked collaboratively with colleagues, contributing to consistent support and a dependable team environment.',
-        'Balanced residence responsibilities with academic commitments, strengthening organization and accountability.',
-      ],
-      tags: [
-        'Interpersonal communication',
-        'Problem-solving',
-        'Teamwork',
-        'Prioritization',
-      ],
-    },
-    {
-      id: 'research',
-      role: 'Research Assistant',
-      company:
-        'University of Guelph · Office of the Vice-President Research',
-      dates: 'May–Aug 2024',
-      summary:
-        'Organized international research agreement information into a structured database to support research administration.',
-      details: [
-        'Organized records covering 24 active international research agreements in a database.',
-        'Translated agreement information into structured records that could be reviewed and referenced consistently.',
-        'Worked with detailed administrative information, maintaining a focus on clear organization and accurate representation.',
-        'Connected database organization with the practical information needs of research administration.',
-      ],
-      tags: [
-        'Database organization',
-        'Information management',
-        'Attention to detail',
-        'Research administration',
-      ],
-    },
+        id: 'sunlink',
+        role: 'IT Intern',
+        company: 'Sunlink Energies',
+        dates: 'May–Aug 2025',
+        summary:
+          'Supported internal technology operations through troubleshooting, user support and technical documentation.',
+        details: [
+          'Investigated hardware, software and connectivity issues, identifying likely causes and escalating problems requiring further support.',
+          'Assisted with workstation setup, software configuration and routine checks to support reliable access to workplace tools.',
+          'Documented technical issues and resolution steps to make recurring problems easier to address.',
+          'Gathered information from users to clarify problems, assess their impact and communicate next steps.',
+          'Reviewed recurring technical issues to identify opportunities for clearer guidance and more consistent support.',
+        ],
+        tags: [
+          'Technical troubleshooting',
+          'IT operations',
+          'User support',
+          'Technical documentation',
+          'Issue tracking',
+        ],
+      },
+      {
+        id: 'housing',
+        role: 'Residential Life Staff',
+        company: 'University of Guelph · Student Housing Services',
+        dates: 'Oct 2024–Mar 2025',
+        summary:
+          'Supported residence operations through incident response, documentation and coordination with students and campus staff.',
+        details: [
+          'Assessed student concerns and emerging incidents, prioritizing responses according to urgency and established procedures.',
+          'Documented incidents and follow-up information to support accurate handovers and continuity between staff.',
+          'Coordinated with colleagues and campus services to route concerns to appropriate resources.',
+          'Communicated policies and next steps clearly while handling sensitive situations with discretion.',
+          'Managed competing requests in a student-facing environment, applying sound judgment and de-escalation skills.',
+        ],
+        tags: [
+          'Incident response',
+          'Documentation',
+          'Stakeholder communication',
+          'Prioritization',
+          'Conflict resolution',
+        ],
+      },
+      {
+        id: 'research',
+        role: 'Research Assistant',
+        company:
+          'University of Guelph · Office of the Vice-President Research',
+        dates: 'May–Aug 2024',
+        summary:
+          'Supported research administration through database organization and structured information management, translating detailed documentation into accessible records.',
+        details: [
+          'Organized source documentation into structured database records to support information retrieval and administrative review.',
+          'Extracted relevant information from detailed documents and presented it in a consistent format.',
+          'Maintained a centralized dataset covering 24 active international research partnerships.',
+          'Structured records around administrative information needs, making complex documentation easier to navigate and reference.',
+        ],
+        tags: [
+          'Database management',
+          'Data organization',
+          'Information management',
+          'Documentation',
+          'Research operations',
+        ],
+      },
   ]
 
 function Experience() {
@@ -127,12 +132,6 @@ function Experience() {
   <span className="experience-role">
     {experience.role}
   </span>
-
-  {experience.officialTitle && (
-    <span className="experience-official-title">
-      {experience.officialTitle}
-    </span>
-  )}
 
   <span className="experience-company">
     {experience.company}

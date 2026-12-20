@@ -24,8 +24,24 @@
     color: var(--color-text);
   }
 
+  .education-card + .education-card {
+    margin-top: 1.75rem;
+  }
+
+  .education-card > div:last-child {
+    min-width: 0;
+  }
+
   .education-degree {
     background: var(--color-lime);
+  }
+
+  .education-recognition {
+    background: var(--color-lavender);
+  }
+
+  .education-involvement {
+    background: var(--color-coral);
   }
 
   .education-icon {
@@ -55,6 +71,49 @@
     font-size: 1.05rem;
     font-weight: 600;
     line-height: 1.6;
+  }
+
+  .education-awards {
+    display: grid;
+    gap: 0.85rem;
+    margin: 1.5rem 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .education-activities {
+    display: grid;
+    gap: 1.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .education-activities li {
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(16 35 24 / 25%);
+  }
+
+  .education-activities h4 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .education-activity-role {
+    margin: 0.4rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .education-activity-description {
+    max-width: 780px;
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    line-height: 1.7;
   }
 
   @media (max-width: 760px) {
