@@ -4,31 +4,31 @@ import { CodeXml, Database, Workflow } from 'lucide-react'
 import './About.css'
 
 const focusAreas = [
-  {
-    id: 'development',
-    title: 'Build software',
-    description:
-      'I enjoy turning ideas into working applications, from designing backend logic to building interfaces that feel intuitive to use.',
-    icon: CodeXml,
-    colour: 'lavender',
-  },
-  {
-    id: 'data',
-    title: 'Explore data',
-    description:
-      'I like working with databases, investigating inconsistencies and finding patterns that help people make better decisions.',
-    icon: Database,
-    colour: 'lime',
-  },
-  {
-    id: 'systems',
-    title: 'Understand systems',
-    description:
-      'I look at how people, processes and technology interact to understand where things break down and how they can work better.',
-    icon: Workflow,
-    colour: 'coral',
-  },
-]
+    {
+      id: 'development',
+      title: 'Develop applications',
+      description:
+        'Build applications with structured logic, reusable components and responsive interfaces, connecting software design with practical user needs.',
+      icon: CodeXml,
+      colour: 'lavender',
+    },
+    {
+      id: 'data',
+      title: 'Work with data',
+      description:
+        'Use SQL, databases and reporting tools to organize information, investigate inconsistencies and support clearer business decisions.',
+      icon: Database,
+      colour: 'lime',
+    },
+    {
+      id: 'systems',
+      title: 'Connect business and technology',
+      description:
+        'Examine how processes, information and systems work together to define problems and identify practical improvements.',
+      icon: Workflow,
+      colour: 'coral',
+    },
+  ]
 
 function About() {
   const reduceMotion = useReducedMotion()
@@ -56,22 +56,23 @@ function About() {
           </span>
 
           <h2 id="about-heading" className="about-heading">
-            A technical foundation with a curious mind.
-          </h2>
+  Software, data and systems. Connected by purpose.
+</h2>
 
-          <p className="about-description">
-            My interest in technology has taken me from writing
-            code in university labs to investigating financial
-            data in a manufacturing company and organizing
-            international research agreements.
-          </p>
+<p className="about-description">
+  I bring a software engineering foundation and hands-on
+  experience with enterprise financial systems, SQL, reporting
+  and database organization. I connect technical detail with
+  business context to investigate problems, structure information
+  and develop practical solutions.
+</p>
 
-          <p className="about-description">
-            Along the way, I’ve found that my favourite part of
-            any project is figuring out how things fit together,
-            asking questions and building something that makes
-            someone's work a little easier.
-          </p>
+<p className="about-description">
+  My work spans application development, financial data and
+  research administration. Across these areas, I bring analytical
+  thinking, clear communication and a focus on making systems
+  easier to use, maintain and understand.
+</p>
         </motion.div>
 
         <div className="about-grid">

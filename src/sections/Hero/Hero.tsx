@@ -69,7 +69,7 @@ function Hero() {
             </a>
 
             <a
-              href="mailto:ishofowo@uoguelph.ca"
+              href="mailto:iyioluwashofowora@gmail.com"
               className="btn btn-secondary"
             >
               <Mail size={19} aria-hidden="true" />
