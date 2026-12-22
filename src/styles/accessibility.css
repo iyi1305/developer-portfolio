@@ -1,0 +1,158 @@
+/* ================================
+   Skip navigation
+================================ */
+
+.skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 9999;
+
+    padding: 1rem 1.5rem;
+
+    background: var(--color-lime);
+    color: var(--color-text);
+
+    border: var(--border-default);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-md);
+
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+
+    transform: translateY(-200%);
+
+    transition: transform 0.2s ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* ================================
+     Keyboard navigation
+  ================================ */
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 5px;
+  }
+
+  #main-content:focus {
+    outline: none;
+  }
+
+  /* ================================
+     Interactive elements
+  ================================ */
+
+  button,
+  a,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  /* ================================
+     Responsive media
+  ================================ */
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  iframe {
+    max-width: 100%;
+  }
+
+  p,
+  li,
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+  }
+
+  /* ================================
+     Small screens
+  ================================ */
+
+  @media (max-width: 480px) {
+    .btn {
+      min-height: 44px;
+    }
+
+    .container {
+      min-width: 0;
+    }
+
+    .contact-email {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* ================================
+     Reduced motion
+  ================================ */
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ================================
+     Increased contrast
+  ================================ */
+
+  @media (prefers-contrast: more) {
+    a,
+    button,
+    summary {
+      text-decoration-thickness: 2px;
+    }
+
+    p {
+      color: inherit;
+    }
+  }
+
+  /* ================================
+     Forced colour accessibility
+  ================================ */
+
+  @media (forced-colors: active) {
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid Highlight;
+    }
+
+    .btn,
+    .navbar-contact,
+    .footer-icon-link {
+      border: 2px solid ButtonText;
+    }
+  }
