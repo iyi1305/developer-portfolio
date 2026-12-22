@@ -1,15 +1,21 @@
 import { motion, useReducedMotion } from 'motion/react'
+
 import {
   ArrowDown,
   ArrowUpRight,
-  Mail,
+  FileText,
   Sparkles,
 } from 'lucide-react'
 
 import IntroCard from '../../components/ui/IntroCard/IntroCard'
+
 import './Hero.css'
 
-function Hero() {
+interface HeroProps {
+  onOpenResume: () => void
+}
+
+function Hero({ onOpenResume }: HeroProps) {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -39,13 +45,21 @@ function Hero() {
           }}
         >
           <div className="badge hero-badge">
-            <Sparkles size={18} aria-hidden="true" />
-            Class of 2027
+            <Sparkles
+              size={18}
+              aria-hidden="true"
+            />
+
+            Software Engineering
           </div>
 
-          <h1 id="hero-heading" className="hero-heading">
+          <h1
+            id="hero-heading"
+            className="hero-heading"
+          >
             Software engineer.
             <br />
+
             <span className="text-primary">
               Problem solver.
             </span>
@@ -65,16 +79,26 @@ function Hero() {
               className="btn btn-primary"
             >
               Explore my work
-              <ArrowDown size={20} aria-hidden="true" />
+
+              <ArrowDown
+                size={20}
+                aria-hidden="true"
+              />
             </a>
 
-            <a
-              href="mailto:iyioluwashofowora@gmail.com"
+            <button
+              type="button"
               className="btn btn-secondary"
+              onClick={onOpenResume}
+              aria-haspopup="dialog"
             >
-              <Mail size={19} aria-hidden="true" />
-              Get in touch
-            </a>
+              <FileText
+                size={19}
+                aria-hidden="true"
+              />
+
+              Read my résumé
+            </button>
           </div>
 
           <a

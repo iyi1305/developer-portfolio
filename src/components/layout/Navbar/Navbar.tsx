@@ -1,18 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { Menu, X, Mail } from 'lucide-react'
+
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+} from 'motion/react'
+
+import {
+  Menu,
+  X,
+  FileText,
+} from 'lucide-react'
+
 import './Navbar.css'
 
-const navigationLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Education', href: '#education' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Contact', href: '#contact' },
-  ]
+interface NavbarProps {
+  onOpenResume: () => void
+}
 
-function Navbar() {
+const navigationLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#education' },
+  { label: 'Contact', href: '#contact' },
+]
+
+function Navbar({ onOpenResume }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const navbarRef = useRef<HTMLElement>(null)
@@ -40,16 +55,29 @@ function Navbar() {
     }
 
     document.addEventListener('keydown', handleEscape)
-    document.addEventListener('pointerdown', handleOutsideClick)
+
+    document.addEventListener(
+      'pointerdown',
+      handleOutsideClick
+    )
 
     return () => {
-      document.removeEventListener('keydown', handleEscape)
-      document.removeEventListener('pointerdown', handleOutsideClick)
+      document.removeEventListener(
+        'keydown',
+        handleEscape
+      )
+
+      document.removeEventListener(
+        'pointerdown',
+        handleOutsideClick
+      )
     }
   }, [isMenuOpen])
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1001px)')
+    const desktop = window.matchMedia(
+      '(min-width: 1001px)'
+    )
 
     function closeOnDesktop() {
       if (desktop.matches) {
@@ -60,20 +88,36 @@ function Navbar() {
     desktop.addEventListener('change', closeOnDesktop)
 
     return () => {
-      desktop.removeEventListener('change', closeOnDesktop)
+      desktop.removeEventListener(
+        'change',
+        closeOnDesktop
+      )
     }
   }, [])
 
+  function handleResumeOpen() {
+    setIsMenuOpen(false)
+    onOpenResume()
+  }
+
   return (
-    <header className="navbar-wrapper" ref={navbarRef}>
-      <nav className="navbar" aria-label="Main navigation">
+    <header
+      className="navbar-wrapper"
+      ref={navbarRef}
+    >
+      <nav
+        className="navbar"
+        aria-label="Main navigation"
+      >
         <a
           href="#home"
           className="navbar-brand"
           onClick={() => setIsMenuOpen(false)}
           aria-label="Iyioluwa Shofowora home"
         >
-          <span className="navbar-logo">IS</span>
+          <span className="navbar-logo">
+            IS
+          </span>
 
           <span className="navbar-name">
             Iyioluwa.
@@ -93,13 +137,19 @@ function Navbar() {
         </div>
 
         <div className="navbar-actions">
-          <a
-            href="mailto:iyioluwashofowora@gmail.com"
+          <button
+            type="button"
             className="navbar-contact"
+            onClick={handleResumeOpen}
+            aria-haspopup="dialog"
           >
-            <Mail size={18} aria-hidden="true" />
-            Contact me
-          </a>
+            <FileText
+              size={18}
+              aria-hidden="true"
+            />
+
+            Résumé
+          </button>
 
           <button
             ref={menuButtonRef}
@@ -108,9 +158,15 @@ function Navbar() {
               isMenuOpen ? 'navbar-toggle-open' : ''
             }`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={
+              isMenuOpen ? 'Close menu' : 'Open menu'
+            }
             aria-expanded={isMenuOpen}
-            aria-controls="mobile-navigation"
+            aria-controls={
+              isMenuOpen
+                ? 'mobile-navigation'
+                : undefined
+            }
           >
             {isMenuOpen ? (
               <X size={24} />
@@ -127,9 +183,18 @@ function Navbar() {
             id="mobile-navigation"
             className="mobile-navigation"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
+            initial={{
+              opacity: 0,
+              y: -12,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            exit={{
+              opacity: 0,
+              y: -12,
+            }}
             transition={{
               duration: reduceMotion ? 0 : 0.2,
             }}
@@ -144,6 +209,19 @@ function Navbar() {
                 {link.label}
               </a>
             ))}
+
+            <button
+              type="button"
+              className="mobile-navigation-link mobile-resume-button"
+              onClick={handleResumeOpen}
+              aria-haspopup="dialog"
+            >
+              Résumé
+              <FileText
+                size={22}
+                aria-hidden="true"
+              />
+            </button>
           </motion.nav>
         )}
       </AnimatePresence>
