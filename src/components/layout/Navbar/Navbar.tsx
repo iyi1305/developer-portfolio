@@ -12,6 +12,7 @@ import {
   FileText,
 } from 'lucide-react'
 
+import useActiveSection from '../../../hooks/useActiveSection'
 import './Navbar.css'
 
 interface NavbarProps {
@@ -34,6 +35,7 @@ function Navbar({ onOpenResume }: NavbarProps) {
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   const reduceMotion = useReducedMotion()
+  const activeSection = useActiveSection()
 
   useEffect(() => {
     if (!isMenuOpen) return
@@ -125,16 +127,24 @@ function Navbar({ onOpenResume }: NavbarProps) {
         </a>
 
         <div className="navbar-links">
-          {navigationLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="navbar-link"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
+  {navigationLinks.map((link) => {
+    const isActive =
+      link.href === `#${activeSection}`
+
+    return (
+      <a
+        key={link.label}
+        href={link.href}
+        className="navbar-link"
+        aria-current={
+          isActive ? 'location' : undefined
+        }
+      >
+        {link.label}
+      </a>
+    )
+  })}
+</div>
 
         <div className="navbar-actions">
           <button
@@ -199,16 +209,24 @@ function Navbar({ onOpenResume }: NavbarProps) {
               duration: reduceMotion ? 0 : 0.2,
             }}
           >
-            {navigationLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="mobile-navigation-link"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            ))}
+{navigationLinks.map((link) => {
+  const isActive =
+    link.href === `#${activeSection}`
+
+  return (
+    <a
+      key={link.label}
+      href={link.href}
+      className="mobile-navigation-link"
+      aria-current={
+        isActive ? 'location' : undefined
+      }
+      onClick={() => setIsMenuOpen(false)}
+    >
+      {link.label}
+    </a>
+  )
+})}
 
             <button
               type="button"
