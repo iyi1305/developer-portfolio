@@ -26,9 +26,16 @@ function App() {
 
   return (
     <>
-      <Navbar onOpenResume={openResume} />
+<a
+  href="#main-content"
+  className="skip-link"
+>
+  Skip to main content
+</a>
 
-      <main>
+<Navbar onOpenResume={openResume} />
+
+<main id="main-content" tabIndex={-1}>
         <Hero onOpenResume={openResume} />
         <Resume onOpenResume={openResume} />
         <About />
