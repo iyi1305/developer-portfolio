@@ -11,6 +11,7 @@ import Education from './sections/Education/Education'
 import Projects from './sections/Projects/Projects'
 import GitHub from './sections/GitHub/GitHub'
 import Skills from './sections/Skills/Skills'
+import Footer from './components/layout/Footer/Footer'
 
 function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false)
@@ -38,7 +39,7 @@ function App() {
         <GitHub />
         <Contact />
       </main>
-
+      <Footer />
       {isResumeOpen && (
         <ResumeModal onClose={closeResume} />
       )}
