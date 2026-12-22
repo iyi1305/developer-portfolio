@@ -5,6 +5,7 @@ import Experience from './sections/Experience/Experience'
 import Education from './sections/Education/Education'
 import Projects from './sections/Projects/Projects'
 import GitHub from './sections/GitHub/GitHub'
+import Skills from './sections/Skills/Skills'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <About />
         <Projects />
         <Experience />
+        <Skills />
         <Education />
         <GitHub />
       </main>
