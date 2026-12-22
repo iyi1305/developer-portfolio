@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import Navbar from './components/layout/Navbar/Navbar'
 import ResumeModal from './components/ui/ResumeModal/ResumeModal'
-
+import Contact from './sections/Contact/Contact'
 import Hero from './sections/Hero/Hero'
 import Resume from './sections/Resume/Resume'
 import About from './sections/About/About'
@@ -36,6 +36,7 @@ function App() {
         <Skills />
         <Education />
         <GitHub />
+        <Contact />
       </main>
 
       {isResumeOpen && (
