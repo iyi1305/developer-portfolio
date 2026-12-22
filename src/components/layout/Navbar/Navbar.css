@@ -264,3 +264,27 @@
       display: none;
     }
   }
+
+  /* Mobile resume navigation */
+
+.mobile-resume-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+  }
+
+  /* Resume button interaction */
+
+  .navbar-contact svg {
+    transition: transform var(--transition-default);
+  }
+
+  .navbar-contact:hover svg {
+    transform: rotate(-8deg);
+  }
+
+  .navbar-contact:active {
+    transform: translateY(1px);
+  }

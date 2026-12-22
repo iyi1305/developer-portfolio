@@ -1,0 +1,160 @@
+/* Resume summary */
+
+.resume-section {
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+
+  .resume-summary {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: var(--border-default);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Left panel */
+
+  .resume-summary-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 3.5vw, 3.5rem);
+  }
+
+  .resume-summary-heading {
+    margin-top: 0.75rem;
+    margin-bottom: 2.25rem;
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+
+  /* Professional statistics */
+
+  .resume-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .resume-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .resume-highlight strong {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.4vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+  }
+
+  .resume-highlight p {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* Right panel */
+
+  .resume-summary-action {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: clamp(2rem, 3.5vw, 3.5rem);
+    background-color: var(--color-lime);
+    border-left: var(--border-default);
+  }
+
+  .resume-summary-action h3 {
+    font-size: clamp(1.4rem, 2vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+
+  .resume-summary-action p {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgb(16 35 24 / 85%);
+  }
+
+  .resume-open-button {
+    margin-top: 0.5rem;
+    min-height: 46px;
+    padding: 0.75rem 1.4rem;
+  }
+
+  .resume-open-button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .resume-open-button svg {
+    transition: transform var(--transition-default);
+  }
+
+  .resume-open-button:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Tablet */
+
+  @media (max-width: 950px) {
+    .resume-summary {
+      grid-template-columns: 1fr;
+    }
+
+    .resume-summary-action {
+      border-left: none;
+      border-top: var(--border-default);
+    }
+
+    .resume-summary-content,
+    .resume-summary-action {
+      padding: 2rem;
+    }
+  }
+
+  /* Mobile */
+
+  @media (max-width: 600px) {
+    .resume-summary {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .resume-summary-content,
+    .resume-summary-action {
+      padding: 1.5rem;
+    }
+
+    .resume-summary-heading {
+      margin-bottom: 1.75rem;
+    }
+
+    .resume-highlights {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .resume-highlight {
+      gap: 0.35rem;
+    }
+
+    .resume-highlight strong {
+      font-size: 1.85rem;
+    }
+
+    .resume-highlight p {
+      font-size: 0.95rem;
+    }
+  }
