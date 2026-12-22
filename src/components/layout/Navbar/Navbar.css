@@ -288,3 +288,86 @@
   .navbar-contact:active {
     transform: translateY(1px);
   }
+/* ================================
+   Active desktop navigation
+================================ */
+
+.navbar-link {
+    transition: color var(--transition-fast);
+  }
+
+  .navbar-link[aria-current='location'] {
+    color: var(--color-primary);
+  }
+
+  .navbar-link[aria-current='location']::after {
+    transform: scaleX(1);
+  }
+
+  /* ================================
+     Active mobile navigation
+  ================================ */
+
+  .mobile-navigation-link[aria-current='location'] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--color-lime);
+    color: var(--color-text);
+
+    padding-left: 1.5rem;
+  }
+
+  .mobile-navigation-link[aria-current='location']::after {
+    content: '';
+
+    display: block;
+    flex-shrink: 0;
+
+    width: 12px;
+    height: 12px;
+
+    background-color: var(--color-primary);
+
+    border: 2px solid var(--color-text);
+    border-radius: 50%;
+  }
+
+  /* ================================
+     Keyboard accessibility
+  ================================ */
+
+  .navbar-link:focus-visible,
+  .mobile-navigation-link:focus-visible,
+  .navbar-toggle:focus-visible,
+  .navbar-contact:focus-visible,
+  .navbar-brand:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 5px;
+  }
+
+  /* ================================
+     Button interaction
+  ================================ */
+
+  .navbar-contact,
+  .navbar-toggle,
+  .mobile-resume-button {
+    cursor: pointer;
+  }
+
+  /* ================================
+     Reduced motion
+  ================================ */
+
+  @media (prefers-reduced-motion: reduce) {
+    .navbar-link,
+    .navbar-link::after,
+    .navbar-logo,
+    .navbar-contact,
+    .navbar-contact svg,
+    .mobile-navigation-link {
+      transition: none;
+    }
+  }
