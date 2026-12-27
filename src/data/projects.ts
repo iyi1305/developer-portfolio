@@ -26,7 +26,7 @@ import {
       icon: Database,
       year: '2026–2027',
       projectType: 'Individual',
-      status: 'Planned',
+      status: 'In Development',
       githubUrl: 'https://github.com/iyi1305/schemaguard',
     },
     {
@@ -87,7 +87,7 @@ import {
       icon: Globe,
       year: '2026',
       projectType: 'Individual',
-      status: 'In Development',
+      status: 'Completed',
       githubUrl: 'https://github.com/iyi1305/developer-portfolio',
     },
   ]
